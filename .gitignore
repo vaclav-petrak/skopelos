@@ -1,0 +1,4 @@
+.DS_Store
+
+# Original photos: large and still carry GPS metadata. img/ holds the web versions.
+images/

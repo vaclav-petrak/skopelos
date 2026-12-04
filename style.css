@@ -1,0 +1,202 @@
+/* Dům na Skopelosu
+   Barvy jsou jen tady, pojmenované podle role. Paleta "Kámen": vápencová dlažba,
+   tyrkysová z bočních dveří jako jediná výrazná barva.
+   Pořadí pravidel odpovídá pořadí sekcí na stránce. */
+:root {
+  --base: #fffdf9;          /* pozadí stránky */
+  --tint: #eee7d9;          /* hlavní barevné pásy, hlavička, patička, karty */
+  --panel: #e2d6bf;         /* panel vedle úvodní fotky */
+  --light: #f8f4ec;         /* světlé pásy */
+  --soft: #e2ece6;          /* poznámky (mátová ze zábradlí) */
+  --pale-accent: #d3e6e7;   /* vedlejší sezona (světlá tyrkysová) */
+  --accent: #2f6f76;        /* odkazy, tlačítka, hlavní sezona (boční dveře) */
+  --accent-dark: #24585e;   /* tlačítko pod myší */
+  --ink: #2b221c;           /* nadpisy */
+  --text: #4b423b;
+  --muted: #85796c;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Poppins", Arial, sans-serif;
+  --script: "Great Vibes", Georgia, serif;
+}
+
+/* ---------- Základ ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; color: var(--text); background: var(--base); font: 400 15.5px/1.75 var(--sans); }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); }
+p, ul { margin: 0 0 1em; }
+ul { padding-left: 1.2em; }
+li { margin-bottom: .3em; }
+strong { color: var(--ink); font-weight: 600; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 .8em; }
+/* Krátká tyrkysová čárka pod nadpisy sekcí */
+h2::after { content: ""; display: block; width: 40px; height: 2px; background: var(--accent); margin-top: .5em; }
+.center h2::after { margin-inline: auto; }
+h3 { font-size: 1.1rem; margin: 0 0 .4em; }
+
+.wrap { max-width: 1110px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 720px; }
+.center { text-align: center; }
+
+/* Pásy s barevným pozadím */
+.band { padding: clamp(56px, 8vw, 96px) 0; }
+.band.tint { background: var(--tint); }
+.band.light { background: var(--light); }
+.subhead { margin-top: clamp(56px, 7vw, 80px); }
+
+/* Malý popisek nad nadpisem, např. VÍTEJTE */
+.label { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); margin: 0 0 1.4em; }
+/* Šedý řádek pod nadpisem karty či dlaždice (termín, délka trasy) */
+.meta { font-size: .85rem; color: var(--muted); }
+
+.button {
+  display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+  font: 500 .78rem/1 var(--sans); text-transform: uppercase; letter-spacing: .16em;
+  padding: 16px 28px; border-radius: 4px; border: 0; cursor: pointer; transition: background .2s;
+}
+.button:hover { background: var(--accent-dark); color: #fff; }
+/* Odstavec s tlačítkem nebo odkazy pod textem */
+.actions { margin-top: 28px; }
+
+/* Místa k doplnění: po doplnění <mark class="todo"> smažte */
+mark.todo { background: #fff1a8; color: inherit; }
+
+/* ---------- Hlavička ---------- */
+header.top { position: sticky; top: 0; z-index: 20; background: var(--tint); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+.logo { font-family: var(--script); font-size: 2.1rem; color: var(--ink); text-decoration: none; line-height: 1; }
+.menu { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+.menu li { margin: 0; }
+.menu a {
+  color: var(--ink); text-decoration: none; font-size: .78rem; text-transform: uppercase; letter-spacing: .2em;
+  padding-bottom: 4px; border-bottom: 1px solid transparent;
+}
+.menu a:hover, .menu a.active { border-color: var(--accent); }
+.menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+@media (max-width: 1000px) {
+  .menu-toggle { display: block; }
+  .menu {
+    display: none; position: absolute; top: 80px; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--tint); padding: 8px 24px 24px;
+    box-shadow: 0 10px 20px -12px rgba(0,0,0,.2);
+  }
+  header.top.open .menu { display: flex; }
+  .menu a { display: block; padding: 12px 0; border: 0; }
+}
+
+/* ---------- Úvod ---------- */
+.hero { background: var(--tint); padding: 16px 0 clamp(56px, 8vw, 88px); }
+.hero-grid { display: grid; grid-template-columns: 65fr 35fr; }
+.hero-grid img { width: 100%; height: clamp(320px, 42vw, 560px); object-fit: cover; }
+.hero-panel { background: var(--panel); display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 40px 36px; }
+.hero-panel h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0; }
+.hero .intro { max-width: 760px; margin: clamp(40px, 6vw, 64px) auto 0; text-align: center; }
+@media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Dům a vesnice ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+.note { background: var(--soft); padding: 22px 28px; margin-top: 40px; }
+.note p { margin: 0; }
+
+/* ---------- Galerie ---------- */
+.gallery { position: relative; overflow: hidden; --h: clamp(280px, 40vw, 520px); }
+.gallery .track { display: flex; gap: 24px; transition: transform .5s ease; will-change: transform; }
+.gallery .slide { flex: none; margin: 0; opacity: .35; transition: opacity .5s; cursor: pointer; }
+.gallery .slide.active { opacity: 1; cursor: default; }
+.gallery .slide img { height: var(--h); width: auto; max-width: none; }
+.gallery .slide figcaption { display: none; }
+.gallery .caption { text-align: center; font-size: .9rem; color: var(--muted); margin-top: 14px; min-height: 1.6em; }
+.gallery .arrow {
+  position: absolute; top: calc(var(--h) / 2 - 28px); z-index: 2;
+  width: 48px; height: 56px; border: 0; cursor: pointer;
+  background: rgba(22,22,22,.3); color: #fff; font-size: 28px; line-height: 1; transition: background .2s;
+}
+.gallery .arrow:hover { background: rgba(22,22,22,.6); }
+.gallery .prev { left: 0; }
+.gallery .next { right: 0; }
+
+/* ---------- Karty (pláže, výlety) a dlaždice (kdy přijet) ---------- */
+.cards, .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+@media (max-width: 860px) { .cards, .tiles { grid-template-columns: 1fr 1fr; gap: 16px; } }
+@media (max-width: 560px) { .cards, .tiles { grid-template-columns: 1fr; } }
+
+.card { background: var(--tint); overflow: hidden; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Při najetí myší se fotka v kartě pomalu a mírně přiblíží (ne na dotykových displejích; i při omezeném pohybu) */
+@media (hover: hover) {
+  .card img { transition: transform 1s ease !important; }
+  .card:hover img { transform: scale(1.08); }
+}
+.card div { padding: 20px 24px 24px; position: relative; background: var(--tint); } /* text překryje přiblíženou fotku */
+.card p { margin: 0 0 .6em; font-size: .95rem; }
+.card p:last-child { margin-bottom: 0; }
+.card .meta { margin-bottom: .5em; }
+
+/* Všechen text v dlaždici má jednu barvu: tmavou, v hlavní sezoně bílou */
+.tile { background: var(--tint); color: var(--ink); padding: 28px 26px; }
+.tile h3, .tile .meta { color: inherit; }
+.tile .meta { margin-bottom: .8em; }
+/* Cena: malý popisek („Dům a auto“) a pod ním velká částka, oddělená čarou od textu */
+.tile .price { margin: .3em 0 1em; padding-bottom: 1em; border-bottom: 1px solid rgba(43,34,28,.15); }
+.tile .price p { margin: 0; }
+.tile .price .what { font-size: .85rem; font-weight: 600; margin-bottom: .15em; }
+.tile .price .amount { line-height: 1.1; }
+.tile .price .num { font: 400 2.1rem/1 var(--serif); margin-right: .2em; }
+.tile p:last-child { margin-bottom: 0; }
+/* Hlavní sezona plná tyrkysová, vedlejší světle tyrkysová, mimo sezonu béžová */
+.tile.main { background: var(--accent); color: #fff; }
+.tile.main .price { border-color: rgba(255,255,255,.35); }
+.tile.side { background: var(--pale-accent); }
+
+/* ---------- Obsazenost ---------- */
+.calendar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 48px; margin-top: 36px; }
+@media (max-width: 860px) { .calendar { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
+.calendar h3 { font-size: 1rem; margin-bottom: .7em; }
+.calendar .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.calendar .dow { font-size: .7rem; color: var(--muted); text-align: center; }
+.calendar .d { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: .85rem; line-height: 1; background: var(--base); color: var(--ink); }
+.calendar .d.blank { background: none; }
+/* Obsazené noci béžově; v den příjezdu je obsazená druhá půlka dne, v den odjezdu první */
+.calendar .d.occ { background: var(--panel); color: var(--muted); }
+.calendar .d.arr { background: linear-gradient(to bottom right, var(--base) 50%, var(--panel) 50%); }
+.calendar .d.dep { background: linear-gradient(to bottom right, var(--panel) 50%, var(--base) 50%); }
+.calendar .d.past { opacity: .4; }
+.calendar .d.today { box-shadow: inset 0 0 0 2px var(--accent); }
+/* Den s přímým letem: tyrkysová tečka pod číslem */
+.calendar .d.fly::after, .legend .dot { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.calendar .d.fly::after { position: absolute; bottom: 2px; left: 50%; margin-left: -2.5px; }
+@media (max-width: 560px) {
+  .calendar .d { font-size: .72rem; }
+  .calendar .d.fly::after { width: 4px; height: 4px; bottom: 1px; margin-left: -2px; }
+}
+.legend { margin-top: 28px; font-size: .85rem; color: var(--muted); }
+.legend .sw, .legend .dot { display: inline-block; vertical-align: middle; margin: 0 6px 2px 0; }
+.legend .sw { width: 14px; height: 14px; background: var(--base); }
+.legend .sw.occ { background: var(--panel); margin-left: 16px; }
+.legend .dot { margin-left: 16px; }
+
+/* ---------- Kontakt a patička ---------- */
+.contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; text-align: left; margin: 24px auto 28px; max-width: 380px; }
+.contact dt { color: var(--muted); }
+.contact dd { margin: 0; }
+
+footer { background: var(--tint); text-align: center; padding: 32px 24px; font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink); }
+footer p { margin: 0 0 .5em; }
+footer a { color: inherit; }
+
+/* Karty a dlaždice se při posunu stránky jemně objeví (třídu .reveal přidává script.js) */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Omezený pohyb (nastavení systému): nic se nehýbe, karty se jen rozsvítí (výjimka: přiblížení fotky v kartě) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *:not(.reveal) { transition: none !important; }
+  .reveal { transform: none; transition: opacity .7s ease; }
+}
+@media print { header.top, .gallery .arrow, .button { display: none; } .reveal { opacity: 1; transform: none; } }
