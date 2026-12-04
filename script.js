@@ -56,11 +56,14 @@
     go(index);
   });
 
-  // --- Kalendář obsazenosti ---
+  // --- Kalendář obsazenosti: dva měsíce, šipkami po jednom měsíci ---
   // Pobyty a dny přímých letů bere z data.json, který každou hodinu publikuje sledování cen letenek
   // (~/Code/flight_price_tracker). Pobyt obsazuje noci [příjezd, odjezd).
   const cal = document.querySelector('.calendar');
   if (cal) {
+    const box = cal.querySelector('.months');
+    const prev = cal.querySelector('.prev'), next = cal.querySelector('.next');
+    prev.disabled = next.disabled = true;
     fetch(cal.dataset.src)
       .then(r => r.json())
       .then(({ season, flights, stays }) => {
@@ -68,35 +71,49 @@
         const now = new Date();
         const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
         const flightDays = new Set(flights);
-        const state = d => {
-          let arr = false, dep = false;
-          for (const s of stays) {
-            if (d > s.arrival && d < s.departure) return 'occ';
-            if (d === s.arrival) arr = true;
-            if (d === s.departure) dep = true;
-          }
-          return arr && dep ? 'occ' : arr ? 'arr' : dep ? 'dep' : 'free';
-        };
-        const label = { occ: 'obsazeno', arr: 'odpoledne přijíždějí jiní hosté', dep: 'dopoledne odjíždějí jiní hosté', free: 'volno' };
+        // Den je obsazený, když je obsazená noc, která v něm začíná
+        const taken = d => stays.some(s => s.arrival <= d && d < s.departure);
+        const plane = '<svg class="plane"><use href="#plane"/></svg>';
+        // Sezony a ceny jako v dlaždicích v sekci Kdy přijet (měsíce od 0 = leden)
+        const seasonOf = m => m === 6 || m === 7 ? { key: 'main', name: 'Hlavní sezona', price: 100 }
+          : m === 5 || m === 8 ? { key: 'side', name: 'Vedlejší sezona', price: 80 }
+          : { key: 'off', name: 'Mimo sezonu', price: 40 };
+
+        // Měsíce počítané od ledna roku 0 (rok * 12 + měsíc). Lze listovat od tohoto měsíce
+        // do prosince roku sezony; začíná se květnem roku sezony, nebo dneškem, je-li později.
         const year = +season.from.slice(0, 4);
-        let html = '';
-        for (let m = 4; m <= 9; m++) {               // květen až říjen
-          const first = new Date(Date.UTC(year, m, 1));
-          const name = first.toLocaleDateString('cs', { month: 'long', timeZone: 'UTC' });
-          const offset = (first.getUTCDay() + 6) % 7;  // pondělí první
-          const days = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+        const first = now.getFullYear() * 12 + now.getMonth();
+        const last = Math.max(first, year * 12 + 10);   // listopad, aby druhý měsíc byl prosinec
+        let shown = Math.min(last, Math.max(first, year * 12 + 4));
+
+        const month = i => {
+          const y = Math.floor(i / 12), m = i % 12;
+          const start = new Date(Date.UTC(y, m, 1));
+          const name = start.toLocaleDateString('cs', { month: 'long', timeZone: 'UTC' });
+          const offset = (start.getUTCDay() + 6) % 7;  // pondělí první
+          const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
           let cells = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'].map(d => `<span class="dow">${d}</span>`).join('');
           cells += '<span class="d blank"></span>'.repeat(offset);
           for (let n = 1; n <= days; n++) {
-            const d = `${year}-${pad(m + 1)}-${pad(n)}`, st = state(d);
-            const cls = ['d', st !== 'free' && st, flightDays.has(d) && 'fly', d < today && 'past', d === today && 'today'].filter(Boolean).join(' ');
-            cells += `<span class="${cls}" title="${n}. ${m + 1}.: ${label[st]}${flightDays.has(d) ? ', přímý let' : ''}">${n}</span>`;
+            const d = `${y}-${pad(m + 1)}-${pad(n)}`, occ = taken(d), fly = flightDays.has(d);
+            const cls = ['d', occ && 'occ', d < today && 'past', d === today && 'today'].filter(Boolean).join(' ');
+            cells += `<span class="${cls}" title="${n}. ${m + 1}.: ${occ ? 'obsazeno' : 'volno'}${fly ? ', přímý let' : ''}">${n}${fly ? plane : ''}</span>`;
           }
-          html += `<div class="month"><h3>${name} ${year}</h3><div class="days">${cells}</div></div>`;
-        }
-        cal.innerHTML = html;
+          // Vždy šest řádků týdnů, aby stránka neposkakovala u měsíců na šest týdnů
+          cells += '<span class="d blank"></span>'.repeat(42 - offset - days);
+          const s = seasonOf(m);
+          return `<div class="month ${s.key}"><h3>${name} ${y}</h3><p class="season">${s.name} · <b>${s.price}&nbsp;€</b>/noc</p><div class="days">${cells}</div></div>`;
+        };
+        const render = () => {
+          box.innerHTML = month(shown) + month(shown + 1);
+          prev.disabled = shown <= first;
+          next.disabled = shown >= last;
+        };
+        prev.addEventListener('click', () => { shown = Math.max(first, shown - 1); render(); });
+        next.addEventListener('click', () => { shown = Math.min(last, shown + 1); render(); });
+        render();
       })
-      .catch(() => { cal.innerHTML = '<p>Kalendář se teď nepodařilo načíst. Napište nám a termín domluvíme.</p>'; });
+      .catch(() => { box.innerHTML = '<p>Kalendář se teď nepodařilo načíst. Napište nám a termín domluvíme.</p>'; });
   }
 
   // --- Karty a dlaždice se při posunu jemně objeví, v řadě kousek po sobě ---

@@ -9,6 +9,7 @@
   --light: #f8f4ec;         /* světlé pásy */
   --soft: #e2ece6;          /* poznámky (mátová ze zábradlí) */
   --pale-accent: #d3e6e7;   /* vedlejší sezona (světlá tyrkysová) */
+  --mid-accent: #9cc6c9;    /* proužek vedlejší sezony v kalendáři */
   --accent: #2f6f76;        /* odkazy, tlačítka, hlavní sezona (boční dveře) */
   --accent-dark: #24585e;   /* tlačítko pod myší */
   --ink: #2b221c;           /* nadpisy */
@@ -42,10 +43,10 @@ h3 { font-size: 1.1rem; margin: 0 0 .4em; }
 .center { text-align: center; }
 
 /* Pásy s barevným pozadím */
-.band { padding: clamp(56px, 8vw, 96px) 0; }
+.band { padding: clamp(44px, 6vw, 72px) 0; }
 .band.tint { background: var(--tint); }
 .band.light { background: var(--light); }
-.subhead { margin-top: clamp(56px, 7vw, 80px); }
+.subhead { margin-top: clamp(44px, 5.5vw, 64px); }
 
 /* Malý popisek nad nadpisem, např. VÍTEJTE */
 .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); margin: 0 0 1.4em; }
@@ -89,7 +90,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 }
 
 /* ---------- Úvod ---------- */
-.hero { background: var(--tint); padding: 16px 0 clamp(56px, 8vw, 88px); }
+.hero { background: var(--tint); padding: 16px 0 clamp(44px, 6vw, 68px); }
 .hero-grid { display: grid; grid-template-columns: 65fr 35fr; }
 .hero-grid img { width: 100%; height: clamp(320px, 42vw, 560px); object-fit: cover; }
 .hero-panel { background: var(--panel); display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 40px 36px; }
@@ -154,31 +155,42 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .tile.side { background: var(--pale-accent); }
 
 /* ---------- Obsazenost ---------- */
-.calendar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 48px; margin-top: 36px; }
-@media (max-width: 860px) { .calendar { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
-.calendar h3 { font-size: 1rem; margin-bottom: .7em; }
+/* Dva měsíce vedle sebe, šipky na řádku s názvy měsíců; na mobilu měsíce pod sebou */
+.calendar { position: relative; max-width: 760px; margin: 36px auto 0; }
+.calendar .months { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+@media (max-width: 560px) { .calendar .months { grid-template-columns: 1fr; } }
+.calendar .months > p { grid-column: 1 / -1; margin: 0; text-align: center; line-height: 36px; } /* načítání či chyba */
+.calendar h3 { font-size: 1rem; text-align: center; margin-bottom: .7em; line-height: 36px; }
+.cal-arrow {
+  position: absolute; top: 0; z-index: 1; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer;
+  background: none; color: var(--ink); font: 400 1.8rem/1 var(--serif); transition: background .2s;
+}
+.cal-arrow:hover:not(:disabled) { background: var(--panel); }
+.cal-arrow:disabled { opacity: .25; cursor: default; }
+.cal-arrow.prev { left: 0; }
+.cal-arrow.next { right: 0; }
 .calendar .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .calendar .dow { font-size: .7rem; color: var(--muted); text-align: center; }
-.calendar .d { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: .85rem; line-height: 1; background: var(--base); color: var(--ink); }
+.calendar .d { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: .9rem; line-height: 1; background: var(--base); color: var(--ink); }
 .calendar .d.blank { background: none; }
-/* Obsazené noci béžově; v den příjezdu je obsazená druhá půlka dne, v den odjezdu první */
+/* Den je obsazený, když je obsazená noc, která v něm začíná (den odjezdu hostů je tedy volný) */
 .calendar .d.occ { background: var(--panel); color: var(--muted); }
-.calendar .d.arr { background: linear-gradient(to bottom right, var(--base) 50%, var(--panel) 50%); }
-.calendar .d.dep { background: linear-gradient(to bottom right, var(--panel) 50%, var(--base) 50%); }
 .calendar .d.past { opacity: .4; }
 .calendar .d.today { box-shadow: inset 0 0 0 2px var(--accent); }
-/* Den s přímým letem: tyrkysová tečka pod číslem */
-.calendar .d.fly::after, .legend .dot { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-.calendar .d.fly::after { position: absolute; bottom: 2px; left: 50%; margin-left: -2.5px; }
-@media (max-width: 560px) {
-  .calendar .d { font-size: .72rem; }
-  .calendar .d.fly::after { width: 4px; height: 4px; bottom: 1px; margin-left: -2px; }
-}
-.legend { margin-top: 28px; font-size: .85rem; color: var(--muted); }
-.legend .sw, .legend .dot { display: inline-block; vertical-align: middle; margin: 0 6px 2px 0; }
+/* Den s přímým letem: tyrkysové letadlo v rohu (symbol #plane je v HTML v neviditelném .sprite) */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.plane { width: 14px; height: 14px; fill: var(--accent); transform: rotate(45deg); }
+.calendar .d .plane { position: absolute; top: 4px; right: 4px; width: 12px; height: 12px; }
+/* Sezona a cena pod názvem měsíce, pod nimi proužek v barvě sezony (jako dlaždice v Kdy přijet) */
+.calendar .season { margin: -.4em 0 .9em; padding-bottom: .6em; border-bottom: 4px solid rgba(43,34,28,.15); text-align: center; font-size: .8rem; color: var(--muted); }
+.calendar .season b { font-weight: 600; }
+.calendar .main .season { border-color: var(--accent); }
+.calendar .side .season { border-color: var(--mid-accent); }
+.legend { max-width: 760px; margin: 8px auto 0; text-align: right; font-size: .85rem; color: var(--muted); }
+.legend .sw, .legend .plane { display: inline-block; vertical-align: middle; margin: 0 6px 2px 0; }
 .legend .sw { width: 14px; height: 14px; background: var(--base); }
 .legend .sw.occ { background: var(--panel); margin-left: 16px; }
-.legend .dot { margin-left: 16px; }
+.legend .plane { margin-left: 16px; }
 
 /* ---------- Kontakt a patička ---------- */
 .contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; text-align: left; margin: 24px auto 28px; max-width: 380px; }

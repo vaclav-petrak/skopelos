@@ -16,7 +16,7 @@ Every unknown detail is marked as `<mark class="todo">…</mark>` and shows in y
 To find them, run `grep -n 'class="todo"' *.html`. Once you have filled one in, delete the `<mark>` tag around it.
 
 ## Occupancy calendar
-The "Obsazenost" section draws its calendar in the browser from `https://petrak.io/flights/data.json`, which the flight price tracker (`~/Code/flight_price_tracker`) publishes every hour. It uses the stays (`booking/booking.xlsx` there; only dates are published) and the direct-flight days. To add a stay, add it to that workbook; the house site needs no change. It shows May to October of the tracker's season year.
+The "Obsazenost" section draws its calendar in the browser from `https://petrak.io/flights/data.json`, which the flight price tracker (`~/Code/flight_price_tracker`) publishes every hour. It uses the stays (`booking/booking.xlsx` there; only dates are published) and the direct-flight days. To add a stay, add it to that workbook; the house site needs no change. It shows two months at a time, starting with May of the tracker's season year (or the current month, if later); the arrows move one month, from the current month up to December of the season year.
 
 ## Adding photos
 1. Put the original (JPG/HEIC/PNG) into `images/<folder>/`.

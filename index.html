@@ -41,8 +41,8 @@
              srcset="img/house_and_village/house_view_1-800.jpg 800w, img/house_and_village/house_view_1-1600.jpg 1600w"
              sizes="(max-width: 800px) 100vw, 720px" alt="Dům s dřevěným balkonem a kvetoucí bugenvileou">
         <div class="hero-panel">
-          <p class="label">Vítejte</p>
-          <h1>Dům v řecké vesnici na ostrově Skopelos</h1>
+          <p class="label">Vaše dovolená v Řecku</p>
+          <h1>Dům v klidné vesnici na ostrově Skopelos</h1>
         </div>
       </div>
       <div class="intro">
@@ -189,40 +189,46 @@
     </div>
   </section>
 
-  <!-- ===== Cesta ===== -->
-  <section class="band light" id="cesta">
-    <div class="wrap"><div class="narrow">
-      <h2>Cesta na místo</h2>
-      <p><strong>Od začátku června do konce září je možné letět přímo z Prahy.</strong> V roce 2027 se létá v úterý a v sobotu. Skopelos nemá letiště, létá se na sousední Skiathos. Odtud je nejrychlejší spojení lodí do přístavu Loutraki (někdy označovaného jako Glossa). Přímo v přístavu pak čeká auto. Pokud autem nejedete, lze využít autobus nebo taxi.</p>
-      <p>Letenky je obvykle nejlevnější koupit 3 až 6 týdnů předem. Cenu určují algoritmy a neplatí, že čím dříve, tím levněji. Jak se mění ceny přímých letů, ukazuje <a href="https://petrak.io/flights/" target="_blank" rel="noopener">přehled cen letenek</a>.</p>
-      <p><strong>Spojení mimo sezonu</strong> je komplikovanější, ale možné. Nejsnazší a nejlevnější cesta z Prahy vede letecky do Atén a z Atén dál na Skiathos. To obvykle znamená přenocovat v Aténách, což ale může být dobrá příležitost město navštívit.</p>
-      <p>Další možnost je letět do Atén nebo Soluně, pak jet autobusem do Volosu a z Volosu trajektem na Skopelos.</p>
-      <p><strong>Zajímavá možnost</strong> je obojí zkombinovat: na začátku sezony přiletět přes Atény a domů letět prvním přímým letem ze Skiathosu, nebo na konci sezony přiletět posledním přímým letem z Prahy a zpět se dostat přes Atény. V tomto období už bývá teplo. Výhodou je, že první let ze Skiathosu a poslední let z Prahy jsou velmi levné (asi 22&nbsp;€ při koupi krátce před odletem).</p>
-      <p><strong>Parkování:</strong> do vesnice se autem nevjede. Z parkoviště jdete k domu pěšky <mark class="todo">(asi 5 minut)</mark>. <a href="https://www.openstreetmap.org/?mlat=39.1609&amp;mlon=23.6255#map=13/39.1609/23.6255" target="_blank" rel="noopener">Vesnice na mapě</a></p>
-      <p class="actions"><a href="https://www.google.com/travel/flights?hl=cs" target="_blank" rel="noopener">Ceny letenek</a> &nbsp;·&nbsp; <a href="https://www.ferryhopper.com" target="_blank" rel="noopener">Jízdní řády trajektů</a></p>
-    </div></div>
-  </section>
-
   <!-- ===== Obsazenost (data z petrak.io/flights, vykreslí script.js) ===== -->
   <section class="band tint" id="obsazenost">
     <div class="wrap">
       <h2>Obsazenost</h2>
-      <p class="narrow">Kalendář ukazuje, kdy je dům volný. Tečkou jsou označené dny, kdy létá přímý let z Prahy na Skiathos a zpět.</p>
-      <div class="calendar" data-src="https://petrak.io/flights/data.json"><p class="meta">Načítám kalendář…</p></div>
-      <p class="legend"><span class="sw"></span>volno <span class="sw occ"></span>obsazeno <span class="dot"></span>přímý let</p>
+      <p class="narrow">Kalendář ukazuje, kdy je dům volný. Letadlem jsou označené dny, kdy létá přímý let z Prahy na Skiathos a zpět.</p>
+      <svg class="sprite" aria-hidden="true"><symbol id="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol></svg>
+      <div class="calendar" data-src="https://petrak.io/flights/data.json">
+        <button class="cal-arrow prev" aria-label="Předchozí měsíc">‹</button>
+        <button class="cal-arrow next" aria-label="Další měsíc">›</button>
+        <div class="months"><p class="meta">Načítám kalendář…</p></div>
+      </div>
+      <p class="legend"><span class="sw"></span>volno <span class="sw occ"></span>obsazeno <svg class="plane"><use href="#plane"/></svg>přímý let</p>
+      <p class="actions center"><a class="button" href="#kontakt">Napište nám termín</a></p>
     </div>
+  </section>
+
+  <!-- ===== Cesta ===== -->
+  <section class="band light" id="cesta">
+    <div class="wrap"><div class="narrow">
+      <h2>Cesta na místo</h2>
+      <p><strong>Od začátku června do konce září je možné letět přímo z Prahy.</strong> V roce 2027 se létá v úterý a v sobotu. Skopelos nemá letiště, létá se na sousední Skiathos. Odtud je nejrychlejší spojení  <a href="https://www.ferryhopper.com" target="_blank" rel="noopener">lodí</a></p> do přístavu Loutraki (často označovaného jako Glossa, podle vesnice nad přístavem). Přímo v přístavu pak v sezoně čeká auto. Pokud autem nejezdíte, lze využít autobus nebo taxi.</p>
+      <p>Letenky je obvykle nejlevnější koupit 3 až 6 týdnů předem. Cenu určují algoritmy a neplatí, že čím dříve, tím levněji. Jak se mění ceny přímých letů, ukazuje <a href="https://petrak.io/flights/" target="_blank" rel="noopener">přehled cen letenek</a>.</p>
+      <p><strong>Spojení mimo sezonu</strong> je komplikovanější, ale možné. Nejsnazší a nejlevnější cesta z Prahy vede letecky do Atén a z Atén dál na Skiathos. To obvykle znamená přenocovat v Aténách, což ale může být dobrá příležitost město navštívit.<br>
+      Další možnost je letět do Atén nebo Soluně, pak jet autobusem do Volosu a odtud trajektem na Skopelos.</p>
+      <p><strong>Zajímavá možnost</strong> je obojí zkombinovat: na před začátkem sezony přiletět přes Atény a domů letět prvním přímým letem ze Skiathosu, nebo po konci sezony přiletět posledním přímým letem z Prahy a zpět se dostat přes Atény. V tomto období už bývá teplo. Výhodou je, že první let ze Skiathosu na jaře a poslední let z Prahy na podzim jsou velmi levné (asi 22&nbsp;€ při koupi krátce před odletem).</p>
+      <p><strong>Parkování:</strong> do vesnice kvůli úzké cestě autem obvykle nevjíždí. Z parkoviště jdete k domu asi 8 minut pěšky. V případě potřeby je ale možné přivézt k domu nákup, případně i parkovat na dvoře.
+    </div></div>
   </section>
 
   <!-- ===== Kontakt ===== -->
   <section class="band contact" id="kontakt">
     <div class="wrap narrow center">
       <h2>Kontakt</h2>
-      <p>Chcete přijet? Napište nám termín a počet lidí, ozveme se.</p>
+      <p>Chcete přijet? Napište nám termím, kdy byste rádi přijali a my se vám obratem ozveme se.</p>
       <dl>
-        <dt>E-mail</dt><dd><a href="mailto:EMAIL@EXAMPLE.CZ"><mark class="todo">e-mail</mark></a></dd>
-        <dt>Telefon</dt><dd><mark class="todo">+420 …</mark> (i WhatsApp)</dd>
+        <dt>Jméno</dt><dd>Václav Petrák</dd>
+        <dt>E-mail</dt><dd><a href="mailto:vaclav.b.petrak@gmail.com">vaclav.b.petrak@gmail.com</a></dd>
+        <dt>Telefon</dt><dd><a href="tel:+420725878290">+420&nbsp;725&nbsp;878&nbsp;290</a> (i <a href="https://wa.me/420725878290" target="_blank" rel="noopener">WhatsApp</a>)</dd>
       </dl>
-      <a class="button" href="mailto:EMAIL@EXAMPLE.CZ?subject=Skopelos&amp;body=Term%C3%ADn%3A%20%0APo%C4%8Det%20lid%C3%AD%3A%20">Napište nám</a>
+      <a class="button" href="mailto:vaclav.b.petrak@gmail.com?subject=Skopelos&amp;body=Term%C3%ADn%3A%20%0APo%C4%8Det%20lid%C3%AD%3A%20">Napište nám</a>
     </div>
   </section>
 
