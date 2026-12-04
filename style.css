@@ -97,6 +97,13 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .hero-panel h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0; }
 .hero .intro { max-width: 760px; margin: clamp(40px, 6vw, 64px) auto 0; text-align: center; }
 @media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } }
+/* Na počítači vyplní úvod celé okno pod menu: fotka se zvětší či zmenší podle zbývajícího místa */
+@media (min-width: 801px) {
+  .hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: flex; flex-direction: column; }
+  .hero > .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; }
+  .hero-grid { flex: 1 1 0; min-height: 320px; grid-template-rows: minmax(0, 1fr); }
+  .hero-grid img { height: 100%; }
+}
 
 /* ---------- Dům a vesnice ---------- */
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
@@ -108,7 +115,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .gallery { position: relative; overflow: hidden; --h: clamp(280px, 40vw, 520px); }
 .gallery .track { display: flex; gap: 24px; transition: transform .5s ease; will-change: transform; }
 .gallery .slide { flex: none; margin: 0; opacity: .35; transition: opacity .5s; cursor: pointer; }
-.gallery .slide.active { opacity: 1; cursor: default; }
+.gallery .slide.active { opacity: 1; cursor: zoom-in; }
 .gallery .slide img { height: var(--h); width: auto; max-width: none; }
 .gallery .slide figcaption { display: none; }
 .gallery .caption { text-align: center; font-size: .9rem; color: var(--muted); margin-top: 14px; min-height: 1.6em; }
@@ -121,7 +128,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .gallery .prev { left: 0; }
 .gallery .next { right: 0; }
 
-/* ---------- Karty (pláže, výlety) a dlaždice (kdy přijet) ---------- */
+/* ---------- Karty (pláže, výlety) a dlaždice (pronájem) ---------- */
 .cards, .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
 @media (max-width: 860px) { .cards, .tiles { grid-template-columns: 1fr 1fr; gap: 16px; } }
 @media (max-width: 560px) { .cards, .tiles { grid-template-columns: 1fr; } }
@@ -181,7 +188,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .plane { width: 14px; height: 14px; fill: var(--accent); transform: rotate(45deg); }
 .calendar .d .plane { position: absolute; top: 4px; right: 4px; width: 12px; height: 12px; }
-/* Sezona a cena pod názvem měsíce, pod nimi proužek v barvě sezony (jako dlaždice v Kdy přijet) */
+/* Sezona a cena pod názvem měsíce, pod nimi proužek v barvě sezony (jako dlaždice v Pronájmu) */
 .calendar .season { margin: -.4em 0 .9em; padding-bottom: .6em; border-bottom: 4px solid rgba(43,34,28,.15); text-align: center; font-size: .8rem; color: var(--muted); }
 .calendar .season b { font-weight: 600; }
 .calendar .main .season { border-color: var(--accent); }
@@ -201,6 +208,28 @@ footer { background: var(--tint); text-align: center; padding: 32px 24px; font-s
 footer p { margin: 0 0 .5em; }
 footer a { color: inherit; }
 
+/* ---------- Zvětšená fotka (vytváří script.js) ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 56px 80px 24px; background: rgba(22,20,18,.96); }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); object-fit: contain; }
+.lightbox figcaption { color: #f1ece4; font-size: .9rem; margin-top: 14px; text-align: center; }
+.lb-close { position: absolute; top: 8px; right: 12px; padding: 8px 12px; background: none; border: 0; color: #fff; font: 300 2.4rem/1 var(--sans); cursor: pointer; }
+.lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 56px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 28px; line-height: 1; transition: background .2s;
+}
+.lb-arrow:hover { background: rgba(255,255,255,.25); }
+.lb-arrow.prev { left: 16px; }
+.lb-arrow.next { right: 16px; }
+@media (max-width: 700px) {
+  .lightbox { padding: 56px 0 24px; }
+  .lb-arrow { background: rgba(22,20,18,.45); }
+  .lb-arrow.prev { left: 0; }
+  .lb-arrow.next { right: 0; }
+}
+html.lightbox-open { overflow: hidden; }
+
 /* Karty a dlaždice se při posunu stránky jemně objeví (třídu .reveal přidává script.js) */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
@@ -211,4 +240,4 @@ footer a { color: inherit; }
   *:not(.reveal) { transition: none !important; }
   .reveal { transform: none; transition: opacity .7s ease; }
 }
-@media print { header.top, .gallery .arrow, .button { display: none; } .reveal { opacity: 1; transform: none; } }
+@media print { header.top, .gallery .arrow, .button, .lightbox { display: none; } .reveal { opacity: 1; transform: none; } }

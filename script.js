@@ -11,14 +11,74 @@
   links.forEach(a => a.addEventListener('click', () => header.classList.remove('open')));
 
   // Zvýraznění sekce, ve které právě jste: poslední místo s id, jehož začátek je nad 40 % výšky okna.
-  // Sekce, které v menu nejsou (Kdy přijet), nezvýrazní nic.
-  const targets = [...document.querySelectorAll('main [id]')];
+  // Sekce s data-menu zvýrazní jinou položku (Obsazenost patří k Pronájmu).
+  const targets = [...document.querySelectorAll('main section[id], main .subhead[id]')];  // ne symbol #plane
   const markActive = () => {
     const current = targets.filter(t => t.getBoundingClientRect().top <= innerHeight * 0.4).pop();
-    links.forEach(a => a.classList.toggle('active', !!current && a.hash === '#' + current.id));
+    const key = current && (current.dataset.menu || current.id);
+    links.forEach(a => a.classList.toggle('active', !!key && a.hash === '#' + key));
   };
   addEventListener('scroll', markActive, { passive: true });
   markActive();
+
+  // --- Zvětšená fotka přes celou obrazovku (po kliknutí na fotku uprostřed galerie) ---
+  // Šipky, klávesy ←/→/Esc a posunutí prstem listují fotkami téže galerie.
+  const lightbox = (() => {
+    const el = document.createElement('div');
+    el.className = 'lightbox';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure>
+      <button class="lb-close" aria-label="Zavřít">×</button>
+      <button class="lb-arrow prev" aria-label="Předchozí">‹</button>
+      <button class="lb-arrow next" aria-label="Další">›</button>`;
+    document.body.append(el);
+    const img = el.querySelector('img'), cap = el.querySelector('figcaption');
+    let slides = [], index = 0, onClose = null;
+    // Větší verze fotky je v srcset (…-1600.jpg 2x)
+    const big = s => { const i = s.querySelector('img'); return (i.getAttribute('srcset') || '').trim().split(/\s+/)[0] || i.src; };
+    const show = n => {
+      index = (n + slides.length) % slides.length;
+      const s = slides[index];
+      img.src = big(s);
+      img.alt = s.querySelector('img').alt;
+      cap.textContent = s.querySelector('figcaption')?.textContent || '';
+      new Image().src = big(slides[(index + 1) % slides.length]);  // další fotku načíst předem
+    };
+    const close = () => {
+      el.hidden = true;
+      document.documentElement.classList.remove('lightbox-open');
+      onClose?.(index);
+    };
+    el.querySelector('.lb-close').addEventListener('click', close);
+    el.querySelector('.prev').addEventListener('click', () => show(index - 1));
+    el.querySelector('.next').addEventListener('click', () => show(index + 1));
+    el.addEventListener('click', e => { if (e.target === el || e.target.tagName === 'FIGURE') close(); });
+    document.addEventListener('keydown', e => {
+      if (el.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    return {
+      open(list, n, done) {
+        slides = list; onClose = done;
+        show(n);
+        el.hidden = false;
+        document.documentElement.classList.add('lightbox-open');
+        el.querySelector('.lb-close').focus();
+      }
+    };
+  })();
 
   // --- Galerie: aktivní fotka uprostřed, sousední zešedlé ---
   document.querySelectorAll('.gallery').forEach(g => {
@@ -28,7 +88,9 @@
     let index = Math.max(0, slides.findIndex(el => el.hasAttribute('data-start')));
 
     slides.forEach((slide, i) => {
-      slide.addEventListener('click', () => go(i));
+      // Klik na fotku uprostřed ji zvětší, na sousední ji posune doprostřed.
+      // Po zavření zvětšení zůstane uprostřed galerie naposledy prohlížená fotka.
+      slide.addEventListener('click', () => i === index ? lightbox.open(slides, i, go) : go(i));
       slide.querySelector('img').addEventListener('load', () => go(index));
     });
 
@@ -74,7 +136,7 @@
         // Den je obsazený, když je obsazená noc, která v něm začíná
         const taken = d => stays.some(s => s.arrival <= d && d < s.departure);
         const plane = '<svg class="plane"><use href="#plane"/></svg>';
-        // Sezony a ceny jako v dlaždicích v sekci Kdy přijet (měsíce od 0 = leden)
+        // Sezony a ceny jako v dlaždicích v sekci Pronájem (měsíce od 0 = leden)
         const seasonOf = m => m === 6 || m === 7 ? { key: 'main', name: 'Hlavní sezona', price: 100 }
           : m === 5 || m === 8 ? { key: 'side', name: 'Vedlejší sezona', price: 80 }
           : { key: 'off', name: 'Mimo sezonu', price: 40 };
