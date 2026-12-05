@@ -6,7 +6,7 @@ A static one-page site with no build step. Fonts (Lora, Poppins, Great Vibes; al
 |---|---|
 | `index.html` | The main page: all sections and texts |
 | `en.html` | The English version of the main page (same sections, ids and photos). Keep it in step when you change `index.html`. `script.js` picks its texts (calendar, lightbox) by the page's `lang`. |
-| `pro-hosty.html` | The guest guide: address, keys, Wi-Fi, checkout list. It also prints to PDF. It isn't linked from the main page: send it to guests once a stay is agreed. |
+| `pro-hosty.html` | The guest guide: address, keys, Wi-Fi, checkout list. Kept only locally (git-ignored), because the repo is public. Save it as PDF and send it to guests once a stay is agreed. |
 | `style.css`, `script.js` | Look, mobile menu, photo galleries |
 | `images/` | Original photos. Not deployed. |
 | `img/` | Web versions generated from `images/` (800 / 1600 px, metadata including GPS stripped) |
@@ -24,15 +24,6 @@ The "Obsazenost" section draws its calendar in the browser from `https://petrak.
 2. Run `./tools/optimize-images.sh` (needs ImageMagick).
 3. In a gallery, copy one `<figure class="slide">…</figure>` line and change the file names, `width`/`height` (the size of the `-800` file) and the caption. For a beach, trip or activity, copy one `<article class="card">…</article>`.
 
-## Locking the guest guide
-`pro-hosty.html` is a plain page, so anyone with the link can read it. To put it behind a password on static hosting, encrypt it before uploading, for example with [StatiCrypt](https://github.com/robinmoisson/staticrypt):
-
-```sh
-npx staticrypt pro-hosty.html -p 'heslo' -d deploy/
-```
-
-Then upload `deploy/pro-hosty.html` instead of the original. Alternatively, use "Uložit jako PDF" on that page and send the PDF to guests directly.
-
 ## Deploying
-Upload everything except `images/`, `tools/` and this README (GitHub Pages, Netlify, Cloudflare Pages, or any web host).
-The page has `noindex`, so search engines won't list it.
+The site is published with GitHub Pages from the `main` branch of the public repo `vaclav-petrak/skopelos`: every push to `main` goes live within a minute or two. Original photos (`images/`) and the guest guide are git-ignored, so they never reach GitHub.
+The page has `noindex, nofollow`, so search engines won't list it.

@@ -2,3 +2,6 @@
 
 # Original photos: large and still carry GPS metadata. img/ holds the web versions.
 images/
+
+# Guest guide: address, keys and Wi-Fi. The repo is public (GitHub Pages), so it stays local; send it to guests as PDF.
+pro-hosty.html
