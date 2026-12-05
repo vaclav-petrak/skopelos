@@ -5,6 +5,7 @@ A static one-page site with no build step. Fonts (Lora, Poppins, Great Vibes; al
 | File | What it is |
 |---|---|
 | `index.html` | The main page: all sections and texts |
+| `en.html` | The English version of the main page (same sections, ids and photos). Keep it in step when you change `index.html`. `script.js` picks its texts (calendar, lightbox) by the page's `lang`. |
 | `pro-hosty.html` | The guest guide: address, keys, Wi-Fi, checkout list. It also prints to PDF. It isn't linked from the main page: send it to guests once a stay is agreed. |
 | `style.css`, `script.js` | Look, mobile menu, photo galleries |
 | `images/` | Original photos. Not deployed. |

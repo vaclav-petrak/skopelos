@@ -69,7 +69,7 @@ mark.todo { background: #fff1a8; color: inherit; }
 header.top { position: sticky; top: 0; z-index: 20; background: var(--tint); }
 header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .logo { font-family: var(--script); font-size: 2.1rem; color: var(--ink); text-decoration: none; line-height: 1; }
-.menu { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+.menu { display: flex; gap: 30px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 .menu li { margin: 0; }
 .menu a {
   color: var(--ink); text-decoration: none; font-size: .78rem; text-transform: uppercase; letter-spacing: .2em;
@@ -78,8 +78,15 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .menu a:hover, .menu a.active { border-color: var(--accent); }
 .menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+/* Přepínač jazyka: není položka menu, proto vypadá jako malé orámované tlačítko */
+.lang {
+  margin-left: 36px; padding: 5px 7px 5px 9px; border: 1px solid var(--ink); border-radius: 4px;
+  color: var(--ink); text-decoration: none; font-size: .72rem; font-weight: 500; letter-spacing: .15em; line-height: 1;
+}
+.lang:hover { background: var(--ink); color: #fff; }
 @media (max-width: 1000px) {
-  .menu-toggle { display: block; }
+  .menu-toggle { display: block; order: 2; margin-left: 12px; }
+  .lang { order: 1; margin-left: auto; }
   .menu {
     display: none; position: absolute; top: 80px; left: 0; right: 0;
     flex-direction: column; gap: 0; background: var(--tint); padding: 8px 24px 24px;
@@ -200,9 +207,11 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .legend .plane { margin-left: 16px; }
 
 /* ---------- Kontakt a patička ---------- */
-.contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; text-align: left; margin: 24px auto 28px; max-width: 380px; }
-.contact dt { color: var(--muted); }
-.contact dd { margin: 0; }
+/* Dva kontakty vedle sebe, na mobilu pod sebou */
+.contact .people { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0 32px; }
+.contact .people h3 { font-size: 1.05rem; margin: 0 0 .5em; }
+.contact .people p { margin: 0; }
+@media (max-width: 560px) { .contact .people { grid-template-columns: 1fr; } }
 
 footer { background: var(--tint); text-align: center; padding: 32px 24px; font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ink); }
 footer p { margin: 0 0 .5em; }

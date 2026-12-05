@@ -1,5 +1,23 @@
 // Menu a galerie fotek
 (() => {
+  // Texty podle jazyka stránky (index.html česky, en.html anglicky)
+  const en = document.documentElement.lang === 'en';
+  const t = en ? {
+    close: 'Close', prev: 'Previous', next: 'Next', locale: 'en-GB',
+    dow: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+    day: (n, name) => `${n} ${name}`, free: 'free', booked: 'booked', flight: 'direct flight',
+    seasons: { main: 'High season', side: 'Shoulder season', off: 'Off season' },
+    price: p => `<b>€${p}</b>/night`,
+    failed: 'The calendar could not be loaded right now. Email us and we will sort out the dates.'
+  } : {
+    close: 'Zavřít', prev: 'Předchozí', next: 'Další', locale: 'cs',
+    dow: ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'],
+    day: (n, name, m) => `${n}. ${m}.`, free: 'volno', booked: 'obsazeno', flight: 'přímý let',
+    seasons: { main: 'Hlavní sezona', side: 'Vedlejší sezona', off: 'Mimo sezonu' },
+    price: p => `<b>${p}&nbsp;€</b>/noc`,
+    failed: 'Kalendář se teď nepodařilo načíst. Napište nám a termín domluvíme.'
+  };
+
   // --- Menu na mobilu ---
   const header = document.querySelector('header.top');
   const toggle = header.querySelector('.menu-toggle');
@@ -30,9 +48,9 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<figure><img alt=""><figcaption></figcaption></figure>
-      <button class="lb-close" aria-label="Zavřít">×</button>
-      <button class="lb-arrow prev" aria-label="Předchozí">‹</button>
-      <button class="lb-arrow next" aria-label="Další">›</button>`;
+      <button class="lb-close" aria-label="${t.close}">×</button>
+      <button class="lb-arrow prev" aria-label="${t.prev}">‹</button>
+      <button class="lb-arrow next" aria-label="${t.next}">›</button>`;
     document.body.append(el);
     const img = el.querySelector('img'), cap = el.querySelector('figcaption');
     let slides = [], index = 0, onClose = null;
@@ -137,9 +155,9 @@
         const taken = d => stays.some(s => s.arrival <= d && d < s.departure);
         const plane = '<svg class="plane"><use href="#plane"/></svg>';
         // Sezony a ceny jako v dlaždicích v sekci Pronájem (měsíce od 0 = leden)
-        const seasonOf = m => m === 6 || m === 7 ? { key: 'main', name: 'Hlavní sezona', price: 100 }
-          : m === 5 || m === 8 ? { key: 'side', name: 'Vedlejší sezona', price: 80 }
-          : { key: 'off', name: 'Mimo sezonu', price: 40 };
+        const seasonOf = m => m === 6 || m === 7 ? { key: 'main', price: 100 }
+          : m === 5 || m === 8 ? { key: 'side', price: 80 }
+          : { key: 'off', price: 40 };
 
         // Měsíce počítané od ledna roku 0 (rok * 12 + měsíc). Lze listovat od tohoto měsíce
         // do prosince roku sezony; začíná se květnem roku sezony, nebo dneškem, je-li později.
@@ -151,20 +169,20 @@
         const month = i => {
           const y = Math.floor(i / 12), m = i % 12;
           const start = new Date(Date.UTC(y, m, 1));
-          const name = start.toLocaleDateString('cs', { month: 'long', timeZone: 'UTC' });
+          const name = start.toLocaleDateString(t.locale, { month: 'long', timeZone: 'UTC' });
           const offset = (start.getUTCDay() + 6) % 7;  // pondělí první
           const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-          let cells = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'].map(d => `<span class="dow">${d}</span>`).join('');
+          let cells = t.dow.map(d => `<span class="dow">${d}</span>`).join('');
           cells += '<span class="d blank"></span>'.repeat(offset);
           for (let n = 1; n <= days; n++) {
             const d = `${y}-${pad(m + 1)}-${pad(n)}`, occ = taken(d), fly = flightDays.has(d);
             const cls = ['d', occ && 'occ', d < today && 'past', d === today && 'today'].filter(Boolean).join(' ');
-            cells += `<span class="${cls}" title="${n}. ${m + 1}.: ${occ ? 'obsazeno' : 'volno'}${fly ? ', přímý let' : ''}">${n}${fly ? plane : ''}</span>`;
+            cells += `<span class="${cls}" title="${t.day(n, name, m + 1)}: ${occ ? t.booked : t.free}${fly ? ', ' + t.flight : ''}">${n}${fly ? plane : ''}</span>`;
           }
           // Vždy šest řádků týdnů, aby stránka neposkakovala u měsíců na šest týdnů
           cells += '<span class="d blank"></span>'.repeat(42 - offset - days);
           const s = seasonOf(m);
-          return `<div class="month ${s.key}"><h3>${name} ${y}</h3><p class="season">${s.name} · <b>${s.price}&nbsp;€</b>/noc</p><div class="days">${cells}</div></div>`;
+          return `<div class="month ${s.key}"><h3>${name} ${y}</h3><p class="season">${t.seasons[s.key]} · ${t.price(s.price)}</p><div class="days">${cells}</div></div>`;
         };
         const render = () => {
           box.innerHTML = month(shown) + month(shown + 1);
@@ -175,7 +193,7 @@
         next.addEventListener('click', () => { shown = Math.min(last, shown + 1); render(); });
         render();
       })
-      .catch(() => { box.innerHTML = '<p>Kalendář se teď nepodařilo načíst. Napište nám a termín domluvíme.</p>'; });
+      .catch(() => { box.innerHTML = `<p>${t.failed}</p>`; });
   }
 
   // --- Karty a dlaždice se při posunu jemně objeví, v řadě kousek po sobě ---
