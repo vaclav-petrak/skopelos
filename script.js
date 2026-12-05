@@ -161,10 +161,13 @@
 
         // Měsíce počítané od ledna roku 0 (rok * 12 + měsíc). Lze listovat od tohoto měsíce
         // do prosince roku sezony; začíná se květnem roku sezony, nebo dneškem, je-li později.
+        // Na počítači jsou vidět dva měsíce, na mobilu jen jeden (šířka jako v style.css).
         const year = +season.from.slice(0, 4);
         const first = now.getFullYear() * 12 + now.getMonth();
-        const last = Math.max(first, year * 12 + 10);   // listopad, aby druhý měsíc byl prosinec
-        let shown = Math.min(last, Math.max(first, year * 12 + 4));
+        const phone = matchMedia('(max-width: 560px)');
+        const count = () => phone.matches ? 1 : 2;
+        const last = () => Math.max(first, year * 12 + 11 - count() + 1);  // poslední zobrazený měsíc je prosinec
+        let shown = Math.min(last(), Math.max(first, year * 12 + 4));
 
         const month = i => {
           const y = Math.floor(i / 12), m = i % 12;
@@ -185,12 +188,14 @@
           return `<div class="month ${s.key}"><h3>${name} ${y}</h3><p class="season">${t.seasons[s.key]} · ${t.price(s.price)}</p><div class="days">${cells}</div></div>`;
         };
         const render = () => {
-          box.innerHTML = month(shown) + month(shown + 1);
+          shown = Math.min(shown, last());
+          box.innerHTML = month(shown) + (count() === 2 ? month(shown + 1) : '');
           prev.disabled = shown <= first;
-          next.disabled = shown >= last;
+          next.disabled = shown >= last();
         };
         prev.addEventListener('click', () => { shown = Math.max(first, shown - 1); render(); });
-        next.addEventListener('click', () => { shown = Math.min(last, shown + 1); render(); });
+        next.addEventListener('click', () => { shown = Math.min(last(), shown + 1); render(); });
+        phone.addEventListener('change', render);
         render();
       })
       .catch(() => { box.innerHTML = `<p>${t.failed}</p>`; });
