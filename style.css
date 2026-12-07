@@ -47,6 +47,8 @@ h3 { font-size: 1.1rem; margin: 0 0 .4em; }
 .band { padding: clamp(44px, 6vw, 72px) 0; }
 .band.tint { background: var(--tint); }
 .band.light { background: var(--light); }
+/* Dva světlé pásy za sebou (Cesta a Pronájem): mezera jen jednou, ne dvakrát */
+.band.light + .band.light { padding-top: 0; }
 .subhead { margin-top: clamp(44px, 5.5vw, 64px); }
 
 /* Malý popisek nad nadpisem nebo galerií, např. FOTKY DOMU */
