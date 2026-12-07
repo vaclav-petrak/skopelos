@@ -5,14 +5,14 @@
   const t = en ? {
     close: 'Close', prev: 'Previous', next: 'Next', locale: 'en-GB',
     dow: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
-    day: (n, name) => `${n} ${name}`, free: 'free', booked: 'booked', flight: 'direct flight',
+    day: (n, name) => `${n} ${name}`, free: 'free', booked: 'booked', arrival: 'arrival day', departure: 'departure day', flight: 'direct flight',
     seasons: { main: 'High season', side: 'Shoulder season', off: 'Off season' },
     price: p => `<b>€${p}</b>/night`,
     failed: 'The calendar could not be loaded right now. Email us and we will sort out the dates.'
   } : {
     close: 'Zavřít', prev: 'Předchozí', next: 'Další', locale: 'cs',
     dow: ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'],
-    day: (n, name, m) => `${n}. ${m}.`, free: 'volno', booked: 'obsazeno', flight: 'přímý let',
+    day: (n, name, m) => `${n}. ${m}.`, free: 'volno', booked: 'obsazeno', arrival: 'den příjezdu', departure: 'den odjezdu', flight: 'přímý let',
     seasons: { main: 'Hlavní sezona', side: 'Vedlejší sezona', off: 'Mimo sezonu' },
     price: p => `<b>${p}&nbsp;€</b>/noc`,
     failed: 'Kalendář se teď nepodařilo načíst. Napište nám a termín domluvíme.'
@@ -151,8 +151,9 @@
         const now = new Date();
         const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
         const flightDays = new Set(flights);
-        // Den je obsazený, když je obsazená noc, která v něm začíná
+        // Noc je obsazená, když spadá do pobytu; den příjezdu a odjezdu je obsazený jen napůl
         const taken = d => stays.some(s => s.arrival <= d && d < s.departure);
+        const dayBefore = (y, m, n) => new Date(Date.UTC(y, m, n - 1)).toISOString().slice(0, 10);
         const plane = '<svg class="plane"><use href="#plane"/></svg>';
         // Sezony a ceny jako v dlaždicích v sekci Pronájem (měsíce od 0 = leden)
         const seasonOf = m => m === 6 || m === 7 ? { key: 'main', price: 100 }
@@ -178,9 +179,13 @@
           let cells = t.dow.map(d => `<span class="dow">${d}</span>`).join('');
           cells += '<span class="d blank"></span>'.repeat(offset);
           for (let n = 1; n <= days; n++) {
-            const d = `${y}-${pad(m + 1)}-${pad(n)}`, occ = taken(d), fly = flightDays.has(d);
-            const cls = ['d', occ && 'occ', d < today && 'past', d === today && 'today'].filter(Boolean).join(' ');
-            cells += `<span class="${cls}" title="${t.day(n, name, m + 1)}: ${occ ? t.booked : t.free}${fly ? ', ' + t.flight : ''}">${n}${fly ? plane : ''}</span>`;
+            const d = `${y}-${pad(m + 1)}-${pad(n)}`, fly = flightDays.has(d);
+            const night = taken(d), before = taken(dayBefore(y, m, n));
+            // occ = celý den, in = den příjezdu (obsazeno odpoledne), out = den odjezdu (obsazeno dopoledne)
+            const state = night && before ? 'occ' : night ? 'in' : before ? 'out' : '';
+            const label = { occ: t.booked, in: t.arrival, out: t.departure, '': t.free }[state];
+            const cls = ['d', state, d < today && 'past', d === today && 'today'].filter(Boolean).join(' ');
+            cells += `<span class="${cls}" title="${t.day(n, name, m + 1)}: ${label}${fly ? ', ' + t.flight : ''}">${n}${fly ? plane : ''}</span>`;
           }
           // Vždy šest řádků týdnů, aby stránka neposkakovala u měsíců na šest týdnů
           cells += '<span class="d blank"></span>'.repeat(42 - offset - days);

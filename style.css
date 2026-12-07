@@ -193,6 +193,9 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .calendar .d.blank { background: none; }
 /* Den je obsazený, když je obsazená noc, která v něm začíná (den odjezdu hostů je tedy volný) */
 .calendar .d.occ { background: var(--panel); color: var(--muted); }
+/* Den příjezdu je obsazený odpoledne (pravý dolní trojúhelník), den odjezdu dopoledne (levý horní) */
+.calendar .d.in { background: linear-gradient(to bottom right, var(--base) calc(50% - .5px), var(--panel) calc(50% + .5px)); }
+.calendar .d.out { background: linear-gradient(to bottom right, var(--panel) calc(50% - .5px), var(--base) calc(50% + .5px)); }
 .calendar .d.past { opacity: .4; }
 .calendar .d.today { box-shadow: inset 0 0 0 2px var(--accent); }
 /* Den s přímým letem: tyrkysové letadlo v rohu (symbol #plane je v HTML v neviditelném .sprite) */
