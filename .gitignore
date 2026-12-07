@@ -5,3 +5,6 @@ images/
 
 # Guest guide: address, keys and Wi-Fi. The repo is public (GitHub Pages), so it stays local; send it to guests as PDF.
 pro-hosty.html
+
+# Word exports of the page text for proofreading on paper
+*.docx
