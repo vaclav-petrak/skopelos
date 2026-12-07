@@ -29,6 +29,7 @@ a { color: var(--accent); }
 p, ul { margin: 0 0 1em; }
 ul { padding-left: 1.2em; }
 li { margin-bottom: .3em; }
+p:has(+ ul) { margin-bottom: .4em; }
 strong { color: var(--ink); font-weight: 600; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
