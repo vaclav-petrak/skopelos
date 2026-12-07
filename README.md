@@ -7,7 +7,8 @@ A static one-page site with no build step. Fonts (Lora, Poppins, Great Vibes; al
 | `index.html` | The main page: all sections and texts |
 | `en.html` | The English version of the main page (same sections, ids and photos). Keep it in step when you change `index.html`. `script.js` picks its texts (calendar, lightbox) by the page's `lang`. |
 | `pro-hosty.html` | The guest guide: address, keys, Wi-Fi, checkout list. Kept only locally (git-ignored), because the repo is public. Save it as PDF and send it to guests once a stay is agreed. |
-| `style.css`, `script.js` | Look, mobile menu, photo galleries |
+| `style.css`, `script.js` | Look, mobile menu, photo galleries with the full-screen view, occupancy calendar |
+| `favicon.svg`, `apple-touch-icon.png` | Browser tab icon and the icon for a phone home screen (teal square with a Lora "S") |
 | `images/` | Original photos. Not deployed. |
 | `img/` | Web versions generated from `images/` (800 / 1600 px, metadata including GPS stripped) |
 | `tools/optimize-images.sh` | Regenerates `img/` from `images/` |

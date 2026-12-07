@@ -1,4 +1,4 @@
-// Menu a galerie fotek
+// Menu, galerie fotek se zvětšením, kalendář obsazenosti a postupné objevování karet
 (() => {
   // Texty podle jazyka stránky (index.html česky, en.html anglicky)
   const en = document.documentElement.lang === 'en';

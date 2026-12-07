@@ -49,9 +49,9 @@ h3 { font-size: 1.1rem; margin: 0 0 .4em; }
 .band.light { background: var(--light); }
 .subhead { margin-top: clamp(44px, 5.5vw, 64px); }
 
-/* Malý popisek nad nadpisem, např. VÍTEJTE */
+/* Malý popisek nad nadpisem nebo galerií, např. FOTKY DOMU */
 .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); margin: 0 0 1.4em; }
-/* Šedý řádek pod nadpisem karty či dlaždice (termín, délka trasy) */
+/* Šedý řádek pod nadpisem karty či dlaždice (např. „pěší výlet z domu“, „červenec a srpen“) */
 .meta { font-size: .85rem; color: var(--muted); }
 
 .button {
@@ -250,4 +250,4 @@ html.lightbox-open { overflow: hidden; }
   *:not(.reveal) { transition: none !important; }
   .reveal { transform: none; transition: opacity .7s ease; }
 }
-@media print { header.top, .gallery .arrow, .button, .lightbox { display: none; } .reveal { opacity: 1; transform: none; } }
+@media print { header.top, .gallery .arrow, .cal-arrow, .button, .lightbox { display: none; } .reveal { opacity: 1; transform: none; } }
