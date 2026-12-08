@@ -8,3 +8,6 @@ pro-hosty.html
 
 # Word exports of the page text for proofreading on paper
 *.docx
+
+# Full-resolution originals from before the Lightroom edits
+images-original/
